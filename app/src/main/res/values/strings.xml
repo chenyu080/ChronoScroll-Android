@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">时间卷轴</string>
+    <string name="tab_all">全部</string>
+    <string name="tab_countdown">倒计时</string>
+    <string name="tab_countup">正计时</string>
+    <string name="action_archive">历史归档</string>
+    <string name="action_settings">设置</string>
+    <string name="phase_one_ready">基础引擎与时间内核已就绪</string>
+    <string name="widget_label_strip_2x1">极简长条 2×1</string>
+    <string name="widget_desc_strip_2x1">左侧事件标题，右侧醒目天数</string>
+    <string name="widget_label_focus_2x2">单事件聚焦 2×2</string>
+    <string name="widget_desc_focus_2x2">纸感或照片氛围单事件聚焦卡片</string>
+    <string name="widget_label_ruler_4x1">时间标尺 4×1</string>
+    <string name="widget_desc_ruler_4x1">横向极简标尺与朱红游标标记当前进度</string>
+    <string name="widget_label_board_4x2">多事件看板 4×2</string>
+    <string name="widget_desc_board_4x2">同时展示 3–4 条置顶、分类或自选事件</string>
+</resources>

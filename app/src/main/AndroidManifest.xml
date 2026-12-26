@@ -1,0 +1,112 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+    <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />
+    <uses-permission android:name="android.permission.SCHEDULE_EXACT_ALARM" />
+
+    <application
+        android:name=".ChronoScrollApplication"
+        android:allowBackup="true"
+        android:icon="@mipmap/ic_launcher"
+        android:label="@string/app_name"
+        android:roundIcon="@mipmap/ic_launcher_round"
+        android:supportsRtl="true"
+        android:theme="@style/Theme.ChronoScroll">
+
+        <activity
+            android:name=".MainActivity"
+            android:exported="true"
+            android:launchMode="singleTop"
+            android:theme="@style/Theme.ChronoScroll">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+
+        <!-- Reconfigurable Glance Widget Configuration Activity -->
+        <activity
+            android:name=".widget.config.WidgetConfigActivity"
+            android:exported="true"
+            android:label="配置时间卷轴小组件"
+            android:theme="@style/Theme.ChronoScroll">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_CONFIGURE" />
+            </intent-filter>
+        </activity>
+
+        <!-- 4 Jetpack Glance Home Screen Widgets -->
+        <receiver
+            android:name=".widget.receiver.Strip2x1WidgetReceiver"
+            android:exported="true"
+            android:label="@string/widget_label_strip_2x1">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_strip_2x1_info" />
+        </receiver>
+
+        <receiver
+            android:name=".widget.receiver.Focus2x2WidgetReceiver"
+            android:exported="true"
+            android:label="@string/widget_label_focus_2x2">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_focus_2x2_info" />
+        </receiver>
+
+        <receiver
+            android:name=".widget.receiver.Ruler4x1WidgetReceiver"
+            android:exported="true"
+            android:label="@string/widget_label_ruler_4x1">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_ruler_4x1_info" />
+        </receiver>
+
+        <receiver
+            android:name=".widget.receiver.Board4x2WidgetReceiver"
+            android:exported="true"
+            android:label="@string/widget_label_board_4x2">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_board_4x2_info" />
+        </receiver>
+
+        <!-- Daily Midnight 00:00:01 Alarm Receiver -->
+        <receiver
+            android:name=".widget.receiver.MidnightRolloverReceiver"
+            android:exported="false">
+            <intent-filter>
+                <action android:name="com.chronoscroll.app.ACTION_MIDNIGHT_ROLLOVER" />
+            </intent-filter>
+        </receiver>
+
+        <!-- System Clock, Timezone & Boot Sync Receiver -->
+        <receiver
+            android:name=".widget.receiver.SystemClockSyncReceiver"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="android.intent.action.BOOT_COMPLETED" />
+                <action android:name="android.intent.action.DATE_CHANGED" />
+                <action android:name="android.intent.action.TIME_SET" />
+                <action android:name="android.intent.action.TIMEZONE_CHANGED" />
+                <action android:name="android.intent.action.MY_PACKAGE_REPLACED" />
+            </intent-filter>
+        </receiver>
+
+    </application>
+
+</manifest>
